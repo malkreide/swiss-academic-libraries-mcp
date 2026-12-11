@@ -508,16 +508,19 @@ fest, gebaut aus der **echten** Funktion. Die Aufzeichnung
 Aufnahmetag ein und bliebe grün, wenn jemand die Meldung später umformuliert —
 in der Gegenprobe genau so geschehen.
 
-**Beide Sperren haben sich von selbst gelöst — und daraus folgt weniger, als es
-aussieht.** Nach e-rara sperrte im Oktober e-manuscripta, Byte für Byte gleich:
+**Alle drei Sperren haben sich von selbst gelöst — und daraus folgt weniger,
+als es aussieht.** Nach e-rara sperrte im Oktober e-manuscripta, Byte für Byte
+gleich, und im Dezember noch einmal:
 
 | Quelle | 403 belegt | wieder offen | Beleg der Öffnung |
 |---|---|---|---|
 | e-rara | 14.–23.9.2026 | 27.9.2026 | Messung; Lauf 28.9. grün |
 | e-manuscripta | 12. und 19.10.2026 | 26.10.2026 | Lauf grün, Issue #127 vom Workflow geschlossen |
+| e-manuscripta | 7. und 8.12.2026 | spätestens 11.12.2026 | Messung 20:01 UTC; die fünf Live-Tests grün (Issue #143) |
 
-Die Sperre war beide Male die nginx-Standardseite (`nginx/1.26.3`, 153 Bytes),
-ohne Anmeldeaufforderung, auf OAI-Schnittstelle **und** Startseite; die
+Die Sperre war jedes Mal die nginx-Standardseite (153 Bytes; im September und
+Oktober `nginx/1.26.3`, im Dezember `nginx/1.31.9`), ohne Anmeldeaufforderung,
+auf OAI-Schnittstelle **und** Startseite; die
 Schwesterportale antworteten derweil normal. Danach zeigten beide dasselbe Bild:
 `/oai` liefert wieder echte Daten, die Webseiten schalten eine Browser-Prüfung
 vor («Verifying your browser»). Für e-manuscripta am 22. und 24.11.2026
@@ -526,13 +529,21 @@ nachgemessen. Beide laufen auf derselben Plattform: `Identify` nennt bei beiden
 
 Naheliegend ist ein Bot-Schutz, von dem die OAI-Schnittstelle erst nachträglich
 ausgenommen wurde — der 403 wäre dann die Lücke dazwischen gewesen.
-**Belegt ist das nicht**, ebenso wenig, dass die Ausnahme bleibt. Eine
-Nachfrage dazu ist entworfen; eine Antwort liegt hier nicht vor.
+**Belegt ist das nicht.** Widerlegt ist dagegen, dass die Ausnahme verlässlich
+bleibt: e-manuscripta verlor sie im Dezember für mehrere Tage ein zweites Mal.
+
+In dieselbe Zeit fällt ein Update der Server: Am 22.11. meldeten beide Portale
+`nginx/1.26.3`, am 8.12. `nginx/1.31.9`, und die OAI-Antworten von
+e-manuscripta tragen seither `VLS/2609` statt `VLS/2603`. Bei e-rara überstand
+die Ausnahme das Update, bei e-manuscripta nicht. Dass das Update die Ausnahme
+aufhob, liegt nahe und ist **nicht belegt** — ein Zeitfenster von einer Woche
+ist keine Ursache. Eine Nachfrage dazu ist entworfen; eine Antwort liegt hier
+nicht vor.
 
 Drei Handgriffe daraus:
 
-- **Den 403 nicht nachträglich zu `upstream` machen.** Zwei Sperren, die sich
-  von selbst lösten, sagen nichts über die dritte. Und `finding` hat sich
+- **Den 403 nicht nachträglich zu `upstream` machen.** Drei Sperren, die sich
+  von selbst lösten, sagen nichts über die vierte. Und `finding` hat sich
   bewährt, gerade weil es ein Issue öffnet: In #127 standen Diagnose,
   Messpunkte und Zeitfenster, und daran liess sich die Öffnung prüfen.
   `upstream` hätte nichts geöffnet, und der Fall hätte keine Akte gehabt.
